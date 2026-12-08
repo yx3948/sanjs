@@ -1,0 +1,24 @@
+// 楼的尺寸和颜色：所有组件共用
+export const W = 2.4; // 宽（正面、背面）
+export const H = 3.5; // 高
+export const D = 1.8; // 深（左面、右面）
+
+export const COLORS = {
+  wall: 0xbcab95,      // 墙：米色
+  pane: 0xe2d5bd,      // 窗玻璃：浅米色
+  white: 0xefefea,     // 白色窗框
+  blue: 0x9cc7dc,      // 浅蓝窗框
+  yellow: 0xe6dc8a,    // 浅黄窗框
+  olive: 0x4a5230,     // 橄榄绿遮阳棚
+  red: 0xd9472b,       // 红色遮阳棚 / 红窗框
+  awningBlue: 0x2a8fc4,// 蓝色遮阳棚
+  recess: 0xb3a592,    // 花砖后面的阴影色
+  brown: 0x4f3b2f,     // 深棕遮阳棚
+  grey: 0x8a8987,      // 灰色窗框 / 灰色遮阳棚
+  teal: 0x1f85ad,      // 深一点的蓝窗框
+  pine: 0x1f3a2c,      // 红窗里那棵树
+  balcony: 0x8ec5d2,   // 浅蓝小阳台
+};
+
+export const WINDOW_LIGHT = 0xffbe6b; // 夜里窗户透出来的暖光
+export const AWNING_TILT = -0.5;      // 遮阳棚下边缘往外翘的角度
