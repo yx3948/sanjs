@@ -45,7 +45,9 @@ export default function Lights({ isNight }) {
         shadow-camera-right={4}
         shadow-camera-top={4}
         shadow-camera-bottom={-4}
-        shadow-bias={-0.0005}
+        shadow-camera-near={5}
+        shadow-camera-far={25}
+        shadow-bias={-0.0001}
         shadow-normalBias={0.02}
       />
 

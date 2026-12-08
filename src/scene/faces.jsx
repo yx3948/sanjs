@@ -12,7 +12,7 @@ function Face({ position, rotationY, children }) {
 }
 
 // ==================== 正面 ====================
-const LEFT = -0.74;
+const LEFT = -0.72;
 const RIGHT = 0.77;
 const WIN_H = 0.4;
 const awningY = (wy) => wy + WIN_H / 2 + 0.26; // 遮阳棚挂在窗户上方
@@ -21,30 +21,30 @@ export function FrontFace() {
   return (
     <Face position={[0, 0, D / 2]} rotationY={0}>
       {/* 左边一列 */}
-      <Awning x={LEFT} y={awningY(2.84)} color={COLORS.olive} />
+      <Awning x={LEFT} y={awningY(2.8)} w={0.78} h={0.3} color={COLORS.olive} />
       <Window x={LEFT} y={2.84} frame={COLORS.white} cols={1} rows={2} />
 
-      <Awning x={LEFT} y={awningY(2.2)} color={COLORS.red} wire />
+      <Awning x={LEFT} y={awningY(2.1)} w={0.72} h={0.22} color={COLORS.red} wire />
       <Window x={LEFT} y={2.2} frame={COLORS.blue} cols={2} rows={2} />
 
-      <Awning x={LEFT} y={awningY(1.47)} color={COLORS.olive} />
+      <Awning x={-0.7} y={awningY(1.4)} w={0.75} h={0.25} color={COLORS.olive} />
       <Window x={LEFT} y={1.47} frame={COLORS.white} cols={2} rows={2} />
 
-      <Laundry x1={-0.62} x2={-0.26} y={1.1} />
-      <Window x={LEFT} y={0.62} frame={COLORS.white} cols={1} rows={2} />
+      <Laundry x1={-0.62} x2={-0.26} y={1.2} />
+      <Window x={LEFT} y={0.74} frame={COLORS.white} cols={1} rows={2} />
 
-      {/* 中间一列：楼梯间的三块花砖（墙上的洞在 ApartmentBuilding.jsx 里挖） */}
+      /* 中间一列：楼梯间的三块花砖（墙上的洞在 ApartmentBuilding.jsx 里挖） */
       {STAIR.ys.map((y) => (
         <Lattice key={y} x={STAIR.x} y={y} s={STAIR.size} />
       ))}
 
       {/* 右边一列 */}
-      <Awning x={RIGHT} y={awningY(2.87)} color={COLORS.olive} w={0.88} />
+      <Awning x={RIGHT} y={awningY(2.95)} w={0.6} h={0.45} color={COLORS.olive} w={0.88} />
       <Window x={RIGHT} y={2.87} frame={COLORS.yellow} cols={2} rows={2} />
-      <Plant x={RIGHT + 0.2} y={2.6} />
+      <Plant x={RIGHT + 0.2} y={2.6}/>
 
-      <Window x={RIGHT} y={2.2} frame={COLORS.white} cols={2} rows={1} />
-      <Grille x={RIGHT} y={2.2} />
+      <Window x={RIGHT} y={2.2} frame={COLORS.white} cols={3} rows={1} />
+      <Grille x={RIGHT} y={2.2} w={0.65} h={0.3} />
 
       <Awning x={RIGHT} y={awningY(1.43)} color={COLORS.awningBlue} wire />
       <Window x={RIGHT} y={1.43} frame={COLORS.blue} cols={1} rows={2} />

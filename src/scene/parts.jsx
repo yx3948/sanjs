@@ -32,8 +32,8 @@ export function Window({
   rows = 2,
   vSplits,
   hSplits,
-  w = 0.72,
-  h = 0.4,
+  w = 0.67,
+  h = 0.42,
   t = 0.06,
   bar = t * 0.8,
 }) {
