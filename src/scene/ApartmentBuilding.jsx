@@ -2,14 +2,16 @@ import * as THREE from 'three';
 import { useMemo } from 'react';
 import { useSpring, animated, easings } from '@react-spring/three';
 import { Block } from './parts';
-import { Felt } from './materials';
+import { Felt, Glass} from './materials';
 import { FrontFace, LeftFace, BackFace, RightFace } from './faces';
-import { COLORS, W, H, D } from './constants';
+import { COLORS, W, H, D, STAIR } from './constants';
 
 const DOOR_L = -0.24;
 const DOOR_R = 0.36;
 const DOOR_H = 0.82;
 const DOOR_DEPTH = 0.3; // 门洞往里凹多深
+// 楼梯间的洞比花砖小一圈，边缘正好藏在花砖外框后面
+const STAIR_HOLE = STAIR.size - 0.05;
 
 // 整栋楼：楼体 + 四个面。angle 变了，整栋楼就顺滑地转过去
 export default function ApartmentBuilding({ angle }) {
@@ -25,6 +27,18 @@ export default function ApartmentBuilding({ angle }) {
     s.lineTo(W / 2, H);
     s.lineTo(-W / 2, H);
     s.closePath();
+        // 在轮廓上挖三个方洞：楼梯间的花砖窗
+    const half = STAIR_HOLE / 2;
+    STAIR.ys.forEach((y) => {
+      const hole = new THREE.Path();
+      hole.moveTo(STAIR.x - half, y - half);
+      hole.lineTo(STAIR.x + half, y - half);
+      hole.lineTo(STAIR.x + half, y + half);
+      hole.lineTo(STAIR.x - half, y + half);
+      hole.closePath();
+      s.holes.push(hole);
+    });
+
     return s;
   }, []);
 
@@ -41,7 +55,7 @@ export default function ApartmentBuilding({ angle }) {
       {/* 楼体：Extrude 出厚度，往后挪一半让中心在原点 */}
       <mesh position={[0, 0, -D / 2]} castShadow receiveShadow>
         <extrudeGeometry args={[outline, { depth: D, bevelEnabled: false }]} />
-        <Felt color={COLORS.wall} />
+       <Felt color={COLORS.wall} shadowSide={THREE.DoubleSide} />
       </mesh>
 
       {/* 门洞后半段塞一块墙，不然从背面能看到一个洞 */}
@@ -51,6 +65,27 @@ export default function ApartmentBuilding({ angle }) {
         color={COLORS.wall}
       />
 
+           {/* 楼梯间：洞和门洞一样会打穿整栋楼，所以后半段也要堵上，
+          只留前面 STAIR.depth 那么深；洞底贴一层和窗户一样的纸（晚上也会亮） */}
+      {STAIR.ys.map((y) => (
+        <group key={y}>
+          {/* ① 堵洞的墙：和墙同色，从背面一直填到洞底 */}
+          <Block
+            size={[STAIR_HOLE, STAIR_HOLE, D - STAIR.depth]}
+            position={[STAIR.x, y, -STAIR.depth / 2]}
+            color={COLORS.wall}
+          />
+          {/* ② 洞底那层纸 */}
+          <Block
+            size={[STAIR_HOLE, STAIR_HOLE, 0.01]}
+            position={[STAIR.x, y, D / 2 - STAIR.depth + 0.005]}
+            receiveShadow={false} // 这层纸不接收影子：花砖的影子不会落在纸上
+          >
+            <Glass />
+          </Block>
+        </group>
+      ))}
+      
       <FrontFace />
       <LeftFace />
       <BackFace />

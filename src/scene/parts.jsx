@@ -11,9 +11,9 @@ import { COLORS, AWNING_TILT } from './constants';
 // ==================== 方块 ====================
 // 原来的 box(w, h, d, material, x, y, z)
 // size → boxGeometry 的 args（构造参数），position / rotation 是普通 props
-export function Block({ size, position, rotation, color, children }) {
+export function Block({ size, position, rotation, color, receiveShadow = true, children }) {
   return (
-    <mesh position={position} rotation={rotation} castShadow receiveShadow>
+    <mesh position={position} rotation={rotation} castShadow receiveShadow={receiveShadow}>
       <boxGeometry args={size} />
       {children ?? <Felt color={color} />}
     </mesh>
@@ -155,8 +155,8 @@ export function Lattice({ x, y, s = 0.42 }) {
 
   return (
     <group position={[x, y, 0]}>
-      {/* 镂空后面的阴影 */}
-      <Block size={[s, s, 0.01]} position={[0, 0, 0.005]} color={COLORS.recess} />
+       {/* 镂空后面的阴影 */}
+      {/* <Block size={[s, s, 0.01]} position={[0, 0, 0.005]} color={COLORS.recess} /> */}
 
       {/* 外框 */}
       <Block size={[s, t, d]} position={[0, s / 2 - t / 2, d / 2]} color={COLORS.white} />

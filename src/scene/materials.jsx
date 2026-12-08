@@ -38,9 +38,17 @@ const FELT = {
   sheenColor: '#fff3e0',
 };
 
+// 窗户纸：像糯米纸，比毛毡光滑一点，有一层很淡的冷白光泽
+const PAPER = {
+  roughness: 0.6,
+  sheen: 0.4,
+  sheenRoughness: 0.5,
+  sheenColor: '#ffffff',
+};
+
 // 原来的 felt(color) → 现在是一个材质组件 <Felt color={...} />
-export function Felt({ color }) {
-  return <meshPhysicalMaterial color={color} {...FELT} />;
+export function Felt({ color, ...props }) {
+  return <meshPhysicalMaterial color={color} {...FELT} {...props} />;
 }
 
 // ==================== 玻璃（夜里会亮） ====================
@@ -61,7 +69,7 @@ export function Glass() {
       color={COLORS.pane}
       emissive={WINDOW_LIGHT}
       emissiveIntensity={glow}
-      {...FELT}
+      {...PAPER}
     />
   );
 }

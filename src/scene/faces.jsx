@@ -1,5 +1,5 @@
 import { Window, Blank, Awning, Tree, Balcony, Lattice, Grille, Laundry, Plant } from './parts';
-import { COLORS, W, D } from './constants';
+import { COLORS, W, D, STAIR } from './constants';
 
 // 每个面是一个 group，放在楼的那一面上，并且转到"面朝外"。
 // 在每个面里：x 往右、y 往上、z 往外 —— 就像正对着那一面的照片。
@@ -13,7 +13,6 @@ function Face({ position, rotationY, children }) {
 
 // ==================== 正面 ====================
 const LEFT = -0.74;
-const MID = 0.03;
 const RIGHT = 0.77;
 const WIN_H = 0.4;
 const awningY = (wy) => wy + WIN_H / 2 + 0.26; // 遮阳棚挂在窗户上方
@@ -34,10 +33,10 @@ export function FrontFace() {
       <Laundry x1={-0.62} x2={-0.26} y={1.1} />
       <Window x={LEFT} y={0.62} frame={COLORS.white} cols={1} rows={2} />
 
-      {/* 中间一列：三块花砖 */}
-      <Lattice x={MID} y={2.55} />
-      <Lattice x={MID} y={1.86} />
-      <Lattice x={MID} y={1.19} />
+      {/* 中间一列：楼梯间的三块花砖（墙上的洞在 ApartmentBuilding.jsx 里挖） */}
+      {STAIR.ys.map((y) => (
+        <Lattice key={y} x={STAIR.x} y={y} s={STAIR.size} />
+      ))}
 
       {/* 右边一列 */}
       <Awning x={RIGHT} y={awningY(2.87)} color={COLORS.olive} w={0.88} />
