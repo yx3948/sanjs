@@ -10,8 +10,8 @@ const DOOR_L = -0.24;
 const DOOR_R = 0.36;
 const DOOR_H = 0.82;
 const DOOR_DEPTH = 0.3; // 门洞往里凹多深
-// 楼梯间的洞比花砖小一圈，边缘正好藏在花砖外框后面
-const STAIR_HOLE = STAIR.size - 0.05;
+// 0.025 要和 parts.jsx 里 Lattice 的外框粗细 t 一样
+const STAIR_HOLE = STAIR.size - 0.025;
 
 // 整栋楼：楼体 + 四个面。angle 变了，整栋楼就顺滑地转过去
 export default function ApartmentBuilding({ angle }) {

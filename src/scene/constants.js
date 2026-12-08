@@ -20,10 +20,10 @@ export const COLORS = {
 };
 
 export const WINDOW_LIGHT = 0xffbe6b; // 夜里窗户透出来的暖光
-export const AWNING_TILT = -0.5;      // 遮阳棚下边缘往外翘的角度
+export const AWNING_TILT = -0.4;      // 遮阳棚下边缘往外翘的角度
 export const STAIR = {
   x: 0.03,               // 在正面的横向位置
   ys: [2.55, 1.86, 1.19], // 三块花砖的高度
-  size: 0.35,            // 花砖边长
+  size: 0.32,            // 花砖边长
   depth: 0.2,           // 往里凹多深
 };

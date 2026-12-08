@@ -141,8 +141,8 @@ export function Balcony({ x, y, w, h, color }) {
 }
 
 // ==================== 花砖 ====================
-export function Lattice({ x, y, s = 0.42 }) {
-  const t = 0.05;
+// t：最外框粗细；bar：里面斜条粗细
+export function Lattice({ x, y, s = 0.42, t = 0.025, bar = 0.03 }) {
   const d = 0.03;
   const half = (s - 2 * t) / 2;
   const len = half * Math.SQRT2;
@@ -168,7 +168,7 @@ export function Lattice({ x, y, s = 0.42 }) {
       {diag.map(([dx, dy, angle]) => (
         <Block
           key={`${dx},${dy}`}
-          size={[len, t * 0.8, d]}
+          size={[len, bar, d]}
           position={[dx, dy, d / 2]}
           rotation={[0, 0, angle]}
           color={COLORS.white}
