@@ -62,12 +62,12 @@ export function LeftFace() {
       <Blank x={-0.05} y={3.14} w={0.56} h={0.43} />
       <Balcony x={-0.05} y={2.765} w={0.72} h={0.3} color={COLORS.brown} band={COLORS.olive} rail={0.35} />
       <Window x={-0.05} y={2.16} w={0.68} h={0.82} frame={COLORS.red} cols={2} rows={1} t={0.075} />
-      <Tree x={0} y={2.12} w={0.42} h={0.6} />
+      <Tree x={0} y={2.12} w={0.5} h={0.6} />
 
       <Blank x={-0.05} y={1.5} w={0.54} h={0.4} />
       <Fu x={-0.04} y={1.46} size={0.3} />
       <Balcony x={-0.04} y={1.15} w={0.78} h={0.36} color={COLORS.brown} />
-      <Window x={-0.02} y={0.54} w={0.66} h={0.83} frame={COLORS.grey} cols={2} rows={1} t={0.1} bar={0.15} />
+      <Window x={-0.04} y={0.5} w={0.66} h={0.83} frame={COLORS.grey} cols={2} rows={1} t={0.1} bar={0.1} />
     </Face>
   );
 }
