@@ -77,7 +77,7 @@ export function Blank({ x, y, w, h }) {
 // ==================== 遮阳棚 ====================
 // 绕自己的上边缘旋转；开场时用 react-spring 从"收起"弹到"打开"
 // band：双色遮阳棚，上面再贴一条别的颜色
-export function Awning({ x, y, color, w = 0.8, h = 0.26, wire = false, band }) {
+export function Awning({ x, y, color, w = 0.8, h = 0.26, wire = false, band, children }) {
   const [delay] = useState(() => 1000 + Math.random() * 1400); // 每个遮阳棚打开的时间错开
 
   const { tilt } = useSpring({
@@ -101,6 +101,8 @@ export function Awning({ x, y, color, w = 0.8, h = 0.26, wire = false, band }) {
           <cylinderGeometry args={[0.006, 0.006, w * 0.85, 8]} />
         </mesh>
       )}
+      {/* 贴在遮阳棚上的东西（比如福字），会跟着遮阳棚一起翘起来 */}
+      {children}
     </animated.group>
   );
 }
@@ -136,8 +138,21 @@ export function Tree({ x, y, w, h, tiers = 5 }) {
 }
 
 // ==================== 小阳台 ====================
-export function Balcony({ x, y, w, h, color }) {
-  return <Block size={[w, h, 0.12]} position={[x, y, 0.06]} color={color} />;
+// band：阳台上面那条栏杆的颜色（不写就没有栏杆）
+export function Balcony({ x, y, w, h, color, band, rail = 0.25, depth = 0.12 }) {
+  const railH = h * rail;
+  return (
+    <group position={[x, y, 0]}>
+      <Block size={[w, h, depth]} position={[0, 0, depth / 2]} color={color} />
+      {band && (
+        <Block
+          size={[w + 0.02, railH, depth + 0.02]}
+          position={[0, h / 2 - railH / 2 + 0.005, (depth + 0.02) / 2]}
+          color={band}
+        />
+      )}
+    </group>
+  );
 }
 
 // ==================== 花砖 ====================
@@ -302,6 +317,81 @@ export function Plant({ x, y }) {
       </mesh>
       <Block size={[0.04, 0.07, 0.03]} position={[0.04, 0.07, 0]} color={0xd9472b} />
       <Block size={[0.035, 0.05, 0.03]} position={[-0.01, 0.06, 0.01]} color={0xd96aa8} />
+    </group>
+  );
+}
+
+// ==================== 福字 ====================
+// 用 canvas 画一个红色菱形，中间写"福"，当作贴图（全楼共用一张）
+const makeFuTexture = () => {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // 红色菱形：正方形转 45°
+  const side = (size / Math.SQRT2) * 0.98;
+  ctx.translate(size / 2, size / 2);
+  ctx.rotate(Math.PI / 4);
+  ctx.fillStyle = '#d42a1e';
+  ctx.fillRect(-side / 2, -side / 2, side, side);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+};
+const fuTexture = makeFuTexture();
+
+// size：菱形从左角到右角的宽度
+export function Fu({ x, y, z = 0.015, size = 0.18 }) {
+  return (
+    <mesh position={[x, y, z]}>
+      <planeGeometry args={[size, size]} />
+      <meshStandardMaterial map={fuTexture} transparent alphaTest={0.5} roughness={0.9} />
+    </mesh>
+  );
+}
+
+// ==================== 鞭炮 ====================
+// 照毛毡剪的样子：几块往右上斜的红色方片，一块叠一块往下挂
+// tilt：下半截往外斜，搭在阳台栏杆上
+export function Firecracker({ x, y, pieces = 5, step = 0.095, w = 0.16, h = 0.14, slant = 0.5, tilt = -0.4 }) {
+  return (
+    <group position={[x, y, 0.01]} rotation-x={tilt}>
+      {Array.from({ length: pieces }, (_, i) => {
+        const last = i === pieces - 1;
+        return (
+          <Block
+            key={i}
+            size={[w, h, 0.012]}
+            position={[(i % 2 ? -1 : 1) * 0.008, -0.09 - i * step, 0.006 + i * 0.001]}
+            rotation={[0, 0, last ? -slant : slant]} // 最下面那块反过来斜，底下形成一个 V 口
+            color={COLORS.festive}
+          />
+        );
+      })}
+    </group>
+  );
+}
+
+// ==================== 喇叭 ====================
+// 黑色塑料盒 + 一个圆形喇叭
+export function Speaker({ x, y, w = 0.24, h = 0.48, d = 0.15 }) {
+  return (
+    <group position={[x, y, 0]}>
+      <Block size={[w, h, d]} position={[0, 0, d / 2]}>
+        <meshStandardMaterial color={0x161616} roughness={0.5} />
+      </Block>
+      <mesh position={[0, 0, d + 0.004]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[w * 0.34, w * 0.34, 0.008, 32]} />
+        <meshStandardMaterial color={0x2b2b2b} roughness={0.7} />
+      </mesh>
+      <mesh position={[0, 0, d + 0.01]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[w * 0.12, w * 0.12, 0.008, 24]} />
+        <meshStandardMaterial color={0x0d0d0d} roughness={0.4} />
+      </mesh>
     </group>
   );
 }

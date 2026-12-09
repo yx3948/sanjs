@@ -75,6 +75,12 @@ export default function ApartmentBuilding({ angle }) {
             position={[STAIR.x, y, -STAIR.depth / 2]}
             color={COLORS.wall}
           />
+                {/* 门洞最里面贴一层深色，看起来像楼道里黑黑的（只贴在前面，背面还是墙色） */}
+      <Block
+        size={[DOOR_R - DOOR_L - 0.002, DOOR_H, 0.01]}
+        position={[(DOOR_L + DOOR_R) / 2, DOOR_H / 2, D / 2 - DOOR_DEPTH + 0.005]}
+        color={COLORS.doorway}
+      />
           {/* ② 洞底那层纸 */}
           <Block
             size={[STAIR_HOLE, STAIR_HOLE, 0.01]}

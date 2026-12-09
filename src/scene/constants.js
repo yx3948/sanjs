@@ -7,14 +7,16 @@ export const COLORS = {
   wall: 0xbcab95,      // 墙：米色
   pane: 0xc9d0d3,      // 窗玻璃：浅米色
   white: 0xfbfaf6,    // 白色窗框
-  blue: 0x9cc7dc,      // 浅蓝窗框
+  blue: 0xa3d6ef,      // 浅蓝窗框（照片里的天蓝）
   yellow: 0xe6dc8a,    // 浅黄窗框
   olive: 0x4a5230,     // 橄榄绿遮阳棚
   red: 0xd9472b,       // 红色遮阳棚 / 红窗框
-  awningBlue: 0x2a8fc4,// 蓝色遮阳棚
+  awningBlue: 0x25b0dc,// 蓝色遮阳棚（照片里偏青的亮蓝）
   brown: 0x4f3b2f,     // 深棕遮阳棚
   grey: 0x8a8987,      // 灰色窗框 / 灰色遮阳棚
-  teal: 0x1f85ad,      // 深一点的蓝窗框
+  teal: 0x38b2d6,      // 右侧面那扇亮青蓝的窗框
+  festive: 0xd8281c,   // 鞭炮的红
+  doorway: 0x2b2622,   // 门洞里面的深色
   pine: 0x1f3a2c,      // 红窗里那棵树
   balcony: 0x8ec5d2,   // 浅蓝小阳台
 };

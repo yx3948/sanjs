@@ -1,4 +1,4 @@
-import { Window, Blank, Awning, Tree, Balcony, Lattice, Grille, Laundry, Plant } from './parts';
+import { Window, Blank, Awning, Tree, Balcony, Lattice, Grille, Laundry, Plant, Fu, Firecracker, Speaker } from './parts';
 import { COLORS, W, D, STAIR } from './constants';
 
 // 每个面是一个 group，放在楼的那一面上，并且转到"面朝外"。
@@ -59,13 +59,14 @@ export function FrontFace() {
 export function LeftFace() {
   return (
     <Face position={[-W / 2, 0, 0]} rotationY={-Math.PI / 2}>
-      <Blank x={-0.07} y={3.14} w={0.56} h={0.43} />
-      <Awning x={-0.07} y={2.93} w={0.78} h={0.33} color={COLORS.brown} band={COLORS.olive} />
-      <Window x={-0.05} y={2.19} w={0.68} h={0.82} frame={COLORS.red} cols={2} rows={1} t={0.075} />
-      <Tree x={0} y={2.16} w={0.42} h={0.6} />
+      <Blank x={-0.05} y={3.14} w={0.56} h={0.43} />
+      <Balcony x={-0.05} y={2.765} w={0.72} h={0.3} color={COLORS.brown} band={COLORS.olive} rail={0.35} />
+      <Window x={-0.05} y={2.16} w={0.68} h={0.82} frame={COLORS.red} cols={2} rows={1} t={0.075} />
+      <Tree x={0} y={2.12} w={0.42} h={0.6} />
 
-      <Blank x={-0.05} y={1.53} w={0.54} h={0.4} />
-      <Awning x={-0.04} y={1.33} w={0.78} h={0.36} color={COLORS.brown} />
+      <Blank x={-0.05} y={1.5} w={0.54} h={0.4} />
+      <Fu x={-0.04} y={1.46} size={0.3} />
+      <Balcony x={-0.04} y={1.15} w={0.78} h={0.36} color={COLORS.brown} />
       <Window x={-0.02} y={0.54} w={0.66} h={0.83} frame={COLORS.grey} cols={2} rows={1} t={0.1} bar={0.15} />
     </Face>
   );
@@ -76,27 +77,27 @@ export function BackFace() {
   return (
     <Face position={[0, 0, -D / 2]} rotationY={Math.PI}>
       {/* 第 1 层 */}
-      <Awning x={-0.51} y={3.45} w={1.04} h={0.45} color={COLORS.olive} />
-      <Window x={-0.51} y={2.87} w={1.0} h={0.36} frame={COLORS.yellow} rows={1} vSplits={[0.65]} />
-      <Awning x={0.57} y={3.39} w={1.1} h={0.28} color={COLORS.olive} />
-      <Window x={0.55} y={2.91} w={1.07} h={0.4} frame={COLORS.white} rows={3} vSplits={[0.38]} />
+      <Awning x={-0.54} y={3.45} w={1.04} h={0.5} color={COLORS.olive} />
+      <Window x={-0.55} y={2.92} w={1.0} h={0.32} frame={COLORS.yellow} rows={1} vSplits={[0.65]} />
+      <Awning x={0.57} y={3.39} w={1.1} h={0.32} color={COLORS.olive} />
+      <Window x={0.55} y={2.95} w={1.07} h={0.37} frame={COLORS.white} rows={3} vSplits={[0.35]} />
 
       {/* 第 2 层 */}
-      <Window x={-0.51} y={2.26} w={0.9} h={0.31} frame={COLORS.white} rows={2} vSplits={[0.63]} />
-      <Awning x={0.6} y={2.68} w={1.11} h={0.24} color={COLORS.red} />
-      <Window x={0.59} y={2.25} w={1.1} h={0.41} frame={COLORS.blue} vSplits={[0.33, 0.69]} hSplits={[0.64]} />
+      <Window x={-0.54} y={2.32} w={0.9} h={0.31} frame={COLORS.white} rows={2} vSplits={[0.63]} />
+      <Awning x={0.58} y={2.7} w={1.11} h={0.27} color={COLORS.red} />
+      <Window x={0.56} y={2.27} w={1.12} h={0.35} frame={COLORS.blue} vSplits={[0.33, 0.69]} hSplits={[0.64]} />
 
       {/* 第 3 层 */}
-      <Awning x={-0.49} y={1.97} w={0.94} h={0.35} color={COLORS.awningBlue} wire />
-      <Window x={-0.5} y={1.48} w={0.92} h={0.27} frame={COLORS.yellow} rows={2} vSplits={[0.6]} />
-      <Awning x={0.53} y={1.97} w={1.08} h={0.25} color={COLORS.olive} />
-      <Window x={0.5} y={1.53} w={1.06} h={0.37} frame={COLORS.white} rows={2} vSplits={[0.45]} />
+      <Awning x={-0.52} y={1.97} w={1.01} h={0.35} color={COLORS.awningBlue} wire />
+      <Window x={-0.5} y={1.51} w={0.92} h={0.27} frame={COLORS.yellow} rows={2} vSplits={[0.6]} />
+      <Awning x={0.52} y={1.97} w={1.02} h={0.25} color={COLORS.olive} />
+      <Window x={0.53} y={1.57} w={1.05} h={0.39} frame={COLORS.white} rows={2} vSplits={[0.45]} />
 
       {/* 第 4 层 */}
-      <Awning x={-0.51} y={1.23} w={1.04} h={0.36} color={COLORS.olive} />
-      <Window x={-0.52} y={0.73} w={0.94} h={0.29} frame={COLORS.blue} vSplits={[0.68, 0.83]} hSplits={[0.74]} />
-      <Window x={0.51} y={0.75} w={0.93} h={0.34} frame={COLORS.white} cols={3} rows={1} />
-      <Grille x={0.51} y={0.75} w={0.93} h={0.34} />
+      <Awning x={-0.54} y={1.12} w={1.04} h={0.38} color={COLORS.olive} />
+      <Window x={-0.52} y={0.73} w={0.94} h={0.49} frame={COLORS.blue} rows={2} vSplits={[0.68, 0.83]} hSplits={[0.74]} />
+      <Window x={0.56} y={0.74} w={0.97} h={0.36} frame={COLORS.white} cols={3} rows={1} />
+      <Grille x={0.55} y={0.76} w={0.87} h={0.22} />
     </Face>
   );
 }
@@ -105,15 +106,26 @@ export function BackFace() {
 export function RightFace() {
   return (
     <Face position={[W / 2, 0, 0]} rotationY={Math.PI / 2}>
-      <Awning x={0} y={3.45} w={0.85} h={0.33} color={COLORS.grey} />
-      <Window x={-0.04} y={2.9} w={0.66} h={0.5} frame={COLORS.yellow} cols={2} rows={1} t={0.08} />
+      {/* 4 楼：灰遮阳棚（右下角贴着一个福）+ 黄窗 */}
+      <Awning x={-0.03} y={3.45} w={0.84} h={0.42} color={COLORS.grey}>
+        <Fu x={0.35} y={-0.37} z={0.027} size={0.3} />
+      </Awning>
+      <Window x={-0.02} y={2.95} w={0.67} h={0.6} frame={COLORS.yellow} cols={2} rows={1} t={0.08} />
 
-      <Blank x={-0.03} y={2.43} w={0.52} h={0.31} />
-      <Awning x={-0.05} y={2.27} w={0.77} h={0.43} color={COLORS.olive} band={COLORS.brown} />
-      <Window x={-0.02} y={1.42} w={0.61} h={0.81} frame={COLORS.teal} cols={2} rows={1} t={0.09} />
+      {/* 3 楼：喇叭 + 白窗 + 鞭炮 + 橄榄绿阳台（上面一条棕色栏杆） */}
+      <Speaker x={-0.41} y={2.4} />
+      <Blank x={0} y={2.42} w={0.62} h={0.36} />
+      <Firecracker x={0.11} y={2.6} />
+      <Balcony x={-0.05} y={2.09} w={0.74} h={0.44} color={COLORS.olive} band={COLORS.brown} />
 
-      <Window x={-0.03} y={0.74} w={0.52} h={0.42} frame={COLORS.yellow} cols={2} rows={1} />
-      <Balcony x={-0.02} y={0.37} w={0.7} h={0.45} color={COLORS.balcony} />
+      {/* 2 楼：青蓝窗 */}
+      <Window x={-0.02} y={1.42} w={0.64} h={0.82} frame={COLORS.teal} cols={2} rows={1} t={0.08} />
+
+      {/* 1 楼：黄窗（两格各贴一个福）+ 浅蓝阳台 */}
+      <Window x={-0.02} y={0.56} w={0.58} h={0.8} frame={COLORS.yellow} cols={2} rows={1} />
+      <Fu x={-0.14} y={0.78} size={0.22} />
+      <Fu x={0.14} y={0.78} size={0.22} />
+      <Balcony x={-0.02} y={0.37} w={0.78} h={0.44} color={COLORS.balcony} />
     </Face>
   );
 }
