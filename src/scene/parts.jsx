@@ -36,6 +36,7 @@ export function Window({
   h = 0.42,
   t = 0.06,
   bar = t * 0.8,
+  led, // 接在哪个 LED 上（Arduino 里的编号），没写就不参加灯光 sequence
 }) {
   const d = 0.03; // 窗框厚度
   const vs = vSplits ?? Array.from({ length: cols - 1 }, (_, i) => (i + 1) / cols);
@@ -45,7 +46,7 @@ export function Window({
     <group position={[x, y, 0]}>
       {/* 玻璃（夜里会亮） */}
       <Block size={[w, h, 0.01]} position={[0, 0, 0.005]}>
-        <Glass />
+      <Glass led={led} />
       </Block>
 
       {/* 外框 */}
@@ -66,10 +67,10 @@ export function Window({
 }
 
 // ==================== 白色封窗 ====================
-export function Blank({ x, y, w, h }) {
+export function Blank({ x, y, w, h, led }) {
   return (
     <Block size={[w, h, 0.012]} position={[x, y, 0.006]}>
-      <Glass />
+      <Glass led={led} />
     </Block>
   );
 }

@@ -4,6 +4,7 @@ import { useSpring, animated, easings } from '@react-spring/three';
 import { Block } from './parts';
 import { Felt, Glass} from './materials';
 import { FrontFace, LeftFace, BackFace, RightFace } from './faces';
+import Figure from './Figure';
 import { COLORS, W, H, D, STAIR } from './constants';
 
 const DOOR_L = -0.24;
@@ -14,7 +15,7 @@ const DOOR_DEPTH = 0.3; // 门洞往里凹多深
 const STAIR_HOLE = STAIR.size - 0.025;
 
 // 整栋楼：楼体 + 四个面。angle 变了，整栋楼就顺滑地转过去
-export default function ApartmentBuilding({ angle }) {
+export default function ApartmentBuilding({ angle, playing, onFigurePress, onFigureArrive }) {
   // 楼的正面轮廓（底部中间挖一个门洞），只算一次
   const outline = useMemo(() => {
     const s = new THREE.Shape();
@@ -67,7 +68,7 @@ export default function ApartmentBuilding({ angle }) {
 
            {/* 楼梯间：洞和门洞一样会打穿整栋楼，所以后半段也要堵上，
           只留前面 STAIR.depth 那么深；洞底贴一层和窗户一样的纸（晚上也会亮） */}
-      {STAIR.ys.map((y) => (
+      {STAIR.ys.map((y,i) => (
         <group key={y}>
           {/* ① 堵洞的墙：和墙同色，从背面一直填到洞底 */}
           <Block
@@ -87,11 +88,13 @@ export default function ApartmentBuilding({ angle }) {
             position={[STAIR.x, y, D / 2 - STAIR.depth + 0.005]}
             receiveShadow={false} // 这层纸不接收影子：花砖的影子不会落在纸上
           >
-            <Glass />
+           {/* 从上到下分别接在 LED5、LED4、LED3 上 */}
+            <Glass led={[5, 4, 3][i]} />
           </Block>
         </group>
       ))}
-      
+            {/* 门口的小人：点它走进门洞，触发灯光 + 声音 */}
+      <Figure playing={playing} onPress={onFigurePress} onArrive={onFigureArrive} />
       <FrontFace />
       <LeftFace />
       <BackFace />

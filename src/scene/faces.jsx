@@ -21,8 +21,8 @@ export function FrontFace() {
   return (
     <Face position={[0, 0, D / 2]} rotationY={0}>
       {/* 左边一列 */}
-      <Awning x={LEFT} y={awningY(2.8)} w={0.78} h={0.3} color={COLORS.olive} />
-      <Window x={LEFT} y={2.84} frame={COLORS.white} cols={1} rows={2} />
+      <Awning x={LEFT} y={awningY(2.8)} w={0.78} h={0.3} color={COLORS.olive}/>
+      <Window x={LEFT} y={2.84} frame={COLORS.white} cols={1} rows={2} led={6} />
 
       <Awning x={LEFT} y={awningY(2.1)} w={0.72} h={0.22} color={COLORS.red} wire />
       <Window x={LEFT} y={2.2} frame={COLORS.blue} cols={2} rows={2} />
@@ -31,7 +31,7 @@ export function FrontFace() {
       <Window x={LEFT} y={1.47} frame={COLORS.white} cols={2} rows={2} />
 
       <Laundry x1={-0.62} x2={-0.26} y={1.2} />
-      <Window x={LEFT} y={0.74} frame={COLORS.white} cols={1} rows={2} />
+      <Window x={LEFT} y={0.74} frame={COLORS.white} cols={1} rows={2} led={1} />
 
      { /* 中间一列：楼梯间的三块花砖（墙上的洞在 ApartmentBuilding.jsx 里挖） */}
       {STAIR.ys.map((y) => (
@@ -47,7 +47,7 @@ export function FrontFace() {
       <Grille x={RIGHT} y={2.2} w={0.65} h={0.3} />
 
       <Awning x={RIGHT} y={awningY(1.43)} h={0.3} color={COLORS.awningBlue} wire />
-      <Window x={RIGHT} y={1.43} frame={COLORS.blue} cols={1} rows={2} />
+      <Window x={RIGHT} y={1.43} frame={COLORS.blue} cols={1} rows={2} led={2} />
 
       <Awning x={RIGHT} y={awningY(0.7)} w={0.71} h={0.3} color={COLORS.olive} />
       <Window x={RIGHT} y={0.74} frame={COLORS.yellow} cols={2} rows={2} />

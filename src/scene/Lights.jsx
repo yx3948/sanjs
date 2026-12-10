@@ -4,9 +4,9 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useSpring, animated } from '@react-spring/three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const DAY = { keyIntensity: 2.2, rimIntensity: 2, rimColor: '#ffa860', env: 0.5 };
-const NIGHT = { keyIntensity: 0.12, rimIntensity: 0.9, rimColor: '#8fa8ff', env: 0.1 }; // 夜里的轮廓光是冷一点的月光
-
+// bg：场景的背景色，要和页面背景（App.module.css 里的 --bg）一样
+const DAY = { keyIntensity: 2.2, rimIntensity: 2, rimColor: '#ffa860', env: 0.5, bg: '#e6e6e6' };
+const NIGHT = { keyIntensity: 0.12, rimIntensity: 0.9, rimColor: '#8fa8ff', env: 0.1, bg: '#17181c' }; // 夜里的轮廓光是冷一点的月光
 export default function Lights({ isNight }) {
   // 原来的 setNight() 里一堆 gsap.to → 现在只要给目标值，react-spring 负责过渡
   const spring = useSpring({ ...(isNight ? NIGHT : DAY), config: { duration: 1200 } });
@@ -27,9 +27,18 @@ export default function Lights({ isNight }) {
     };
   }, [gl, scene]);
 
+    // 背景不再透明：后期效果（Bloom）遇到透明背景会把背景也弄亮，所以直接画一个和页面一样的底色
+  useEffect(() => {
+    scene.background = new THREE.Color(DAY.bg);
+    return () => {
+      scene.background = null;
+    };
+  }, [scene]);
+
   // 环境光强度不是某个物体的 prop，所以每一帧手动把 spring 的当前值写进去
   useFrame(() => {
     scene.environmentIntensity = spring.env.get();
+    scene.background?.set(spring.bg.get());
   });
 
   return (
